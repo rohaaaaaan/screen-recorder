@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamLine Recorder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-circle-dot"></i>
+                <h1>StreamLine</h1>
+            </div>
+            <div class="status-badge" id="statusBadge">Ready</div>
+        </header>
+
+        <main>
+            <div class="controls-container">
+                <button id="startBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-desktop"></i> Start Recording
+                </button>
+                <button id="pauseBtn" class="btn btn-warning" disabled>
+                    <i class="fa-solid fa-pause"></i> Pause
+                </button>
+                <button id="stopBtn" class="btn btn-danger" disabled>
+                    <i class="fa-solid fa-stop"></i> Stop
+                </button>
+            </div>
+
+            <div class="preview-area">
+                <video id="previewVideo" controls playsinline></video>
+                <div class="placeholder-text" id="placeholderText">
+                    <p>Your recording will appear here</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Draggable Camera Overlay -->
+        <div id="cameraContainer" class="camera-overlay hidden">
+            <!-- This container will be moved to PiP window -->
+            <div id="pipContent" class="pip-content">
+                <video id="cameraVideo" autoplay muted playsinline></video>
+                <div class="drag-handle">
+                    <i class="fa-solid fa-grip-lines"></i>
+                </div>
+
+                <!-- Floating Controls Overlay -->
+                <div class="pip-controls">
+                    <div id="timerDisplay" class="timer">00:00:00</div>
+                    <div class="action-buttons">
+                        <button id="pipPauseBtn" class="btn-icon-warning" title="Pause/Resume">
+                            <i class="fa-solid fa-pause"></i>
+                        </button>
+                        <button id="pipStopBtn" class="btn-icon-danger" title="Stop Recording">
+                            <i class="fa-solid fa-stop"></i>
+                        </button>
+                        <button id="toggleCameraBtn" class="icon-btn" title="Toggle Camera">
+                            <i class="fa-solid fa-video-slash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="settings">
+                <button id="pipBtn" class="btn-secondary" title="Pop out controls">
+                    <i class="fa-solid fa-up-right-from-square"></i> Pop Out Controls
+                </button>
+            </div>
+            <div class="settings">
+                <label class="switch">
+                    <input type="checkbox" id="micToggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span>Microphone</span>
+            </div>
+            <div class="settings">
+                <label class="switch">
+                    <input type="checkbox" id="cameraToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>Camera Bubble</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
