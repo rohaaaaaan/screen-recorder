@@ -2,7 +2,8 @@
 
 StreamLine is a powerful, browser-based screen recording application built with modern Web APIs. It allows users to capture their screen, camera, and microphone simultaneously with a premium, user-friendly interface.
 
-![StreamLine Screenshot](https://via.placeholder.com/800x450.png?text=StreamLine+Screen+Recorder)
+<img width="1547" height="902" alt="image" src="https://github.com/user-attachments/assets/1784d458-6792-4cd9-940c-eaa7eae15e30" />
+
 
 ## 🚀 Key Features
 
